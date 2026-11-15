@@ -78,3 +78,6 @@ HYBRID_AUTONOMOUS_RACING_PLAN.md
 relevant_changes.diff
 game_lifecycle.py
 interactive_curriculum/
+
+# Phone recordings of live runs (local only)
+track_videos/
