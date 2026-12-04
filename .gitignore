@@ -69,7 +69,6 @@ wait_5m.py
 # Local working notes, plans, study material and AI-agent tooling: kept on disk, not part of the project repo
 HANDOVER_DOC.md
 SESSION_CONTINUATION.md
-CLAUDE.md
 WORKSPACE_SAFETY_POLICY.md
 SOLUTION.md
 GENERALIZATION_STRATEGY.md
@@ -82,7 +81,6 @@ game_lifecycle.py
 interactive_curriculum/
 .opencode/
 opencode.jsonc
-.claude/
 .mcp.json
 .cbmignore
 
