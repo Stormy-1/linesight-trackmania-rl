@@ -16,7 +16,10 @@ import numpy as np
 from scripts.experiments import compare_hybrid_midrollout_recovery as report_module
 from scripts.experiments import sweep_hybrid_recovery_parameters as historical
 from scripts.experiments.evaluate_hybrid_speed_candidates import derive_candidates
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController, ConservativeControllerConfig
+from trackmania_rl.experiments.baseline_controllers import (
+    ConservativeCenterlineController,
+    ConservativeControllerConfig,
+)
 from trackmania_rl.experiments.hybrid_replay import DisturbanceSpec, summarize_rollout_suffix
 from trackmania_rl.experiments.hybrid_simulator import ClosedLoopConfig, simulate_closed_loop
 from trackmania_rl.hybrid_state import build_centerline_geometry

@@ -1,4 +1,4 @@
-"""Critic burn-in for the residual TD3 agent (Step 4, HANDOVER §76).
+"""Critic burn-in for the residual TD3 agent (ARCHITECTURE.md §9).
 
 Trains only the twin critics (the actor stays zero = the base stack) on zero-residual
 runs, so the first actor gradients later come from a sensible Q. On this data the

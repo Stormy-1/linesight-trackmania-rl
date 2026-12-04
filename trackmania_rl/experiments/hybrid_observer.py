@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
-from trackmania_rl.hybrid_planner import PredictiveRiskFeatures
+from trackmania_rl.experiments.hybrid_planner import PredictiveRiskFeatures
 
 SIGNAL_NAMES = (
     "speed_margin",

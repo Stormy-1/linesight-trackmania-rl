@@ -40,7 +40,7 @@ except ModuleNotFoundError:  # Running this file directly puts ``scripts`` first
     )
     from scripts.experiments.evaluate_hybrid_speed_candidates import derive_candidates, load_calibration
 
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     ConservativeControllerConfig,
     RecoveryAwareCenterlineController,

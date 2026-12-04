@@ -26,7 +26,7 @@ CREST_HALF_WINDOW_M = 10.0
 JUMP_LOOKAHEAD_M = 200.0
 START_CLIP_M = 300.0
 # speed_model_v1 was trained with jump features from the old 15.4 m/s^2 gravity constant.
-# Keep the features identical so the saved model sees what it was trained on (HANDOVER §70).
+# Keep the features identical so the saved model sees what it was trained on (ARCHITECTURE.md §3).
 FEATURE_GRAVITY_MPS2 = 15.4
 
 FEATURE_NAMES = (

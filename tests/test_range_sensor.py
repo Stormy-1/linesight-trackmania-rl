@@ -28,7 +28,7 @@ def test_canonical_frame_round_trips(rotation):
 
 
 def test_wall_edge_maps_to_canonical_v0_for_every_rotation():
-    # PlatformWallBorder edges (HANDOVER §62): rot 0 z=0, rot 1 x=32, rot 2 z=32, rot 3 x=0
+    # PlatformWallBorder edges (ARCHITECTURE.md §2): rot 0 z=0, rot 1 x=32, rot 2 z=32, rot 3 x=0
     edges = {0: (16.0, 0.0), 1: (32.0, 16.0), 2: (16.0, 32.0), 3: (0.0, 16.0)}
     for rotation, (x, z) in edges.items():
         _, v = canonical_local(np.array(x), np.array(z), rotation)

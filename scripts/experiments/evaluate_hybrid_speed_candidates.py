@@ -21,7 +21,10 @@ from typing import Any
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController, ConservativeControllerConfig
+from trackmania_rl.experiments.baseline_controllers import (
+    ConservativeCenterlineController,
+    ConservativeControllerConfig,
+)
 from trackmania_rl.experiments.hybrid_simulator import ClosedLoopConfig, ClosedLoopResult, simulate_closed_loop, synthetic_centerline_geometry
 
 DEFAULT_CALIBRATION = Path("eval_results/hybrid_rollouts/speed_profile_calibration.json")

@@ -6,13 +6,13 @@ updated every ``policy_delay`` critic steps, and noise on the target action
 (target policy smoothing). Three choices make it a *residual* learner:
 
 * **Zero-initialised actor output layer.** ``tanh(0) = 0``, so before any update the
-  policy is exactly the base stack (verified live: zero residual = v7a, HANDOVER §73).
+  policy is exactly the base stack (verified live: zero residual = v7a, ARCHITECTURE.md §9).
 * **Anchor to the base command** (TD3+BC form, Fujimoto & Gu 2021, with the base
   stack's zero residual as the anchor): ``actor loss = -λ·Q(s, π(s)) + |π(s)|²`` with
   ``λ = alpha / mean|Q|``. The policy moves away from the base command only where the
   critic says it pays, and the scale of Q doesn't change that balance.
   ``anchor_alpha=None`` turns it off (plain TD3; the reward's |a|² cost still prefers small
-  corrections). td3_v1 showed λ = 2.5/|Q| is far too strong here (HANDOVER §78): Q sums ~100
+  corrections). td3_v1 showed λ = 2.5/|Q| is far too strong here (ARCHITECTURE.md §9): Q sums ~100
   steps of reward while one 50 ms correction moves it a little, so the actor stayed at |a| ≈ 0.02.
 * **Shield-aware targets.** Where a safety layer owns the next state (recovery, slip
   guard, reverse) the residual isn't applied, so the TD target uses ``a' = 0`` there;
@@ -262,7 +262,7 @@ class ActorResidualPolicy:
 
     ``noise_hold_steps``: one noise draw is held for that many calls (temporally correlated
     exploration). White noise redrawn every 50 ms mostly averages out in the sigma-delta key
-    adapter, so the critic saw corrections that barely changed anything (HANDOVER §79);
+    adapter, so the critic saw corrections that barely changed anything (ARCHITECTURE.md §9);
     a perturbation held for ~0.5 s actually moves the line or the speed into a jump.
     """
 

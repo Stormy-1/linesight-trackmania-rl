@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts.experiments.compare_hybrid_centerline_profiles import SELECTED_PROFILE, build_report
-from trackmania_rl.hybrid_controller import ConservativeControllerConfig
+from trackmania_rl.experiments.baseline_controllers import ConservativeControllerConfig
 
 
 def _calibration_fixture():

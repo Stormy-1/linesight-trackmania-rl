@@ -13,7 +13,7 @@ from trackmania_rl.hybrid_state import (
     recovery_required,
     sample_centerline_lookahead,
 )
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController
+from trackmania_rl.experiments.baseline_controllers import ConservativeCenterlineController
 
 
 class HybridStateTests(unittest.TestCase):

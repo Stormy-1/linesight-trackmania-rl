@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from trackmania_rl.hybrid_controller import ConservativeControllerConfig
+from trackmania_rl.experiments.baseline_controllers import ConservativeControllerConfig
 from trackmania_rl.experiments.hybrid_rollout import load_rollout_csv
 from trackmania_rl.hybrid_telemetry import TELEMETRY_COLUMNS
 

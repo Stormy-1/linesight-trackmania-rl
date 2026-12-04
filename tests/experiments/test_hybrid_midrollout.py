@@ -7,7 +7,8 @@ from unittest.mock import patch
 import numpy as np
 
 from trackmania_rl.experiments import hybrid_replay, hybrid_simulator
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController, ControllerCommand
+from trackmania_rl.hybrid_controller import ControllerCommand
+from trackmania_rl.experiments.baseline_controllers import ConservativeCenterlineController
 from trackmania_rl.experiments.hybrid_replay import (
     DisturbanceSpec,
     InjectionNotReached,

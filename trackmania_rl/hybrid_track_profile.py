@@ -12,7 +12,7 @@ Built once per map from the centerline (which is a recorded reference run).
   ``v_h = sqrt(g / |d2y/dh2|)``.  The car must arrive near that speed or it
   falls short (A07 at 1577 m, Hockolicious at 967 m in the first live runs).
   In-game gravity is 24.9 m/s^2: the median of 2,328 clean free-flight samples in the
-  official replay ghosts (``scripts/measure_gravity.py``; the old 15.4 was 20% off, HANDOVER §70).
+  official replay ghosts (``scripts/measure_gravity.py``; the old 15.4 was 20% off, ARCHITECTURE.md §3).
 """
 
 from __future__ import annotations

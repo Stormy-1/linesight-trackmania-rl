@@ -12,7 +12,7 @@ from scripts.experiments.sweep_hybrid_recovery_parameters import (
     HELD_OUT_DISTURBANCES,
     build_report,
 )
-from trackmania_rl.hybrid_controller import ConservativeControllerConfig
+from trackmania_rl.experiments.baseline_controllers import ConservativeControllerConfig
 
 
 def _calibration_fixture():

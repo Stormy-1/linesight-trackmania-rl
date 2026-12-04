@@ -14,12 +14,12 @@ from typing import Any
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     PlannedCenterlineController,
     PlannedCenterlineControllerConfig,
 )
-from trackmania_rl.hybrid_planner import LocalTrajectoryPlannerConfig, plan_local_trajectory
+from trackmania_rl.experiments.hybrid_planner import LocalTrajectoryPlannerConfig, plan_local_trajectory
 from trackmania_rl.experiments.hybrid_simulator import (
     ClosedLoopConfig,
     ClosedLoopResult,

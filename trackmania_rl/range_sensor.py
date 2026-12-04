@@ -39,7 +39,7 @@ DENSIFY_STEP_M = 1.0
 def canonical_local(local_x: np.ndarray, local_z: np.ndarray, rotation: int) -> tuple[np.ndarray, np.ndarray]:
     """Rotate in-cell coordinates (0..32 m) into the block type's canonical frame.
 
-    Calibrated on ``PlatformWallBorder`` (HANDOVER §62): its wall lies on edge z=0 / x=32 /
+    Calibrated on ``PlatformWallBorder`` (ARCHITECTURE.md §2): its wall lies on edge z=0 / x=32 /
     z=32 / x=0 for rotation 0 / 1 / 2 / 3, so all four map to canonical v=0.
     """
 

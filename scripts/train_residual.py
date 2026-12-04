@@ -1,4 +1,4 @@
-"""Train the residual TD3 policy live on the rl_train maps (Step 4, HANDOVER §77).
+"""Train the residual TD3 policy live on the rl_train maps (ARCHITECTURE.md §9).
 
 One game instance; the maps are driven in blocks (``--episodes-per-map`` in a row, so the
 map loads once per block). Every episode: the classical stack (v7a settings + virtual lidar)
@@ -46,7 +46,7 @@ from trackmania_rl.tmi_interaction import game_instance_manager
 
 LIVE_DIR = ROOT / "eval_results" / "hybrid_live"
 OUT_ROOT = ROOT / "eval_results" / "residual_rl"
-# The base stack = v7a settings (HANDOVER §70) + the virtual lidar (§72). Global, never per map.
+# The base stack = v7a settings (RESULTS.md §1) + the virtual lidar (ARCHITECTURE.md §8). Global, never per map.
 SPEED_MODEL = ROOT / "eval_results" / "speed_model" / "speed_model_v1.pt"
 GRIP_MODEL = ROOT / "eval_results" / "grip_model" / "grip_model_v1.json"
 FOOTPRINTS = ROOT / "eval_results" / "range_sensor" / "footprints_v1.npz"

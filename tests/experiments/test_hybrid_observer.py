@@ -1,7 +1,7 @@
 import unittest
 
 from trackmania_rl.experiments.hybrid_observer import PredictiveObserverConfig, PredictiveShadowObserver, observer_signals
-from trackmania_rl.hybrid_planner import PredictiveRiskFeatures
+from trackmania_rl.experiments.hybrid_planner import PredictiveRiskFeatures
 
 
 def _features(speed_margin: float = 1.0, tangent_change: float = 0.1):

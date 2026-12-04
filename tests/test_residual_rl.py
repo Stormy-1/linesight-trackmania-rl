@@ -5,7 +5,8 @@ import csv
 import numpy as np
 import pytest
 
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController, PurePursuitController
+from trackmania_rl.hybrid_controller import PurePursuitController
+from trackmania_rl.experiments.baseline_controllers import ConservativeCenterlineController
 from trackmania_rl.hybrid_live import HybridLivePolicy
 from trackmania_rl.hybrid_state import build_centerline_geometry, make_track_relative_state
 from trackmania_rl.hybrid_track_profile import build_track_speed_profile
@@ -260,7 +261,7 @@ def test_disrupted_or_empty_episodes_are_dropped():
     assert build_transitions([record(0.0)], "Finished") is None
 
 
-# --- physics shield (HANDOVER §82) ----------------------------------------------------
+# --- physics shield (ARCHITECTURE.md §10) ----------------------------------------------
 class JumpLockedProfile:
     """Wraps a real profile but reports every point as a jump's required-speed approach."""
 

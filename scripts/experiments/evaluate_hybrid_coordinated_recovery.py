@@ -20,10 +20,10 @@ from typing import Any, cast
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.hybrid_controller import ControllerCommand
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     ConservativeControllerConfig,
-    ControllerCommand,
     RecoveryAwareCenterlineController,
     RecoveryAwareCenterlineControllerConfig,
 )
