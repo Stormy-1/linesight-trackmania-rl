@@ -6,7 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from report_test_set import aggregate, format_table, run_metrics
-from run_test_set import command_for, max_race_s
+from run_test_set import command_for, max_race_s, per_map_flags
 
 
 def summary(finished=True, time=30.0, pct=100.0, caps=()):
@@ -55,3 +55,16 @@ def test_runner_uses_identical_args_for_every_map():
     assert "--speed-cap" not in cmd and "--max-speed" not in cmd
     assert cmd[cmd.index("--name") + 1] == "A09-Race_test_v4"
     assert max_race_s(25.98) == 300 and max_race_s(153.26) == 613
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [("--speed-cap", "300:400:42"), ("--speed-cap=300:400:42",), ("--centerline", "x.npy"), ("--max-race-s=60",)],
+)
+def test_extra_rejects_per_map_flags_in_any_form(extra):
+    assert per_map_flags(extra) == [extra[0]]
+
+
+def test_extra_allows_global_settings():
+    extra = ("--speed-model", "m.pt", "--grip-risk=0.2", "--steer-noise", "0.05", "--top-speed", "70")
+    assert per_map_flags(extra) == []

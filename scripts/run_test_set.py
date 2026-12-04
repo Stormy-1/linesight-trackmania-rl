@@ -32,6 +32,14 @@ RUNNER = ROOT / "scripts" / "run_hybrid_controller_live.py"
 COMMON_ARGS = ("--runs", "1", "--speed", "10", "--stuck-cutoff-s", "6")
 MIN_RACE_S = 300.0
 RACE_TIME_FACTOR = 4.0  # allow 4x the official replay time before giving up
+# Runner flags that pick or tune a single map; --extra may only hold global settings.
+PER_MAP_FLAGS = frozenset({"--map", "--track", "--centerline", "--name", "--speed-cap", "--max-speed", "--max-race-s"})
+
+
+def per_map_flags(extra: tuple[str, ...]) -> list[str]:
+    """The per-map flags in ``extra``, in either ``--flag value`` or ``--flag=value`` form."""
+
+    return [token for token in extra if token.split("=", 1)[0] in PER_MAP_FLAGS]
 
 
 def max_race_s(replay_time_s: float) -> int:
@@ -60,8 +68,8 @@ def main() -> None:
     parser.add_argument("--extra", default="", help='global runner args for every map, e.g. "--speed-model X.pt --speed-scale 0.85"')
     args = parser.parse_args()
     extra = tuple(shlex.split(args.extra))
-    if any(a in ("--speed-cap", "--max-speed", "--map", "--name") for a in extra):
-        parser.error("--extra may only hold global settings")
+    if forbidden := per_map_flags(extra):
+        parser.error(f"--extra may only hold global settings, not {' '.join(forbidden)}")
 
     manifest = json.loads(MANIFEST.read_text())
     for stem in campaign_maps(load_split()[args.set], manifest):

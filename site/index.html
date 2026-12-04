@@ -267,7 +267,7 @@
         <p>A TD3 policy reads a 39-number state (track-relative pose, the stack's own command, lookahead geometry,
           the 13 lidar rays, wheel contact) and adds <strong>Δsteering within ±0.25</strong> and <strong>Δtarget speed
           within ±8 m/s</strong>, every 50 ms. It is rewarded for progress and penalised for impacts, recovery and
-          getting stuck. While a safety layer owns the car, it is switched off.</p>
+          getting stuck. While a safety layer owns the car, it is switched off; in the air, it still acts.</p>
         <p>Its output starts at exactly zero, so training begins at the stack's behaviour, never from scratch: live,
           760 of 760 steps matched the base exactly.</p>
       </div>

@@ -166,7 +166,7 @@ small learned policy adds a bounded correction. RL only has to learn what the st
 |---|---|---|
 | Observation (39-D) | track state + base command (10), lookahead geometry: curvature, slope, crests, profile targets, jumps (15), 13 lidar rays, wheel ground contact. Every value is divided by a fixed physical scale, and there is no map identity. | `residual_observation.py` |
 | Action | a ∈ [−1, 1]² → Δsteering = 0.25·a₀ (then clipped to the steering cap), Δtarget speed = 8·a₁ m/s | `residual_action.py` |
-| Shield | the residual is off while a safety layer owns the car (recovery, slip guard, reverse) | `residual_action.py` |
+| Shield | the residual is off while a safety layer owns the car (recovery, slip guard, reverse). It still acts in the air: the airborne shield is an option, off by default (§10). | `residual_action.py` |
 | Reward | 0.1 per metre of progress − 0.4 per impact − 0.05 per recovery or reverse step − 0.05·\|a\|²; −10 if stuck | `residual_reward.py` |
 | Learner | TD3: twin critics, delayed actor, target smoothing; MLP 2×256; γ 0.99 | `residual_td3.py` |
 
@@ -214,8 +214,9 @@ The final policy is `eval_results/residual_rl/td3_v3/final.pt`.
 
 - **Per-map speed caps ("pace notes").** A 42 m/s cap over A01's crest removed its wall hit, but a hand-placed number
   for one map is overfitting. The option still exists in the runner, but the test-set report refuses any run that uses it.
-- **Jump-floor shield for the residual** (the residual may only raise the target before a jump). It fixed one map and
-  broke two others: a jump's "required speed" is the pro's speed, not a true minimum. It is kept as an option, off by default.
+- **Jump-floor and airborne shields for the residual** (the residual may only raise the target before a jump, and
+  does nothing in the air). Tried together, they fixed one map and broke two others: a jump's "required speed" is the
+  pro's speed, not a true minimum. Both are kept as options, off by default.
 - **An LLM in the control loop.** An LLM takes 0.3–3 s per call against a 50 ms step, isn't deterministic, and adds no
   driving skill.
 - **A transformer policy.** It would be oversized for 39 inputs and at most 330k transitions. An MLP is enough.

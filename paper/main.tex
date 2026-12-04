@@ -152,7 +152,7 @@ the residual policy.
 
 The residual policy outputs $a\in[-1,1]^2$, scaled to a steering change of at most \ResSteer of full lock
 and a target-speed change of at most \ResSpeed\,m/s, both added before the safety layers. It is gated off
-while a safety layer owns the car. Its \ObsSize-dimensional observation holds the track-relative state, the
+while a safety layer owns the car (recovery, slip guard, reverse), but not in the air. Its \ObsSize-dimensional observation holds the track-relative state, the
 base command, lookahead geometry, the \NRays lidar rays and wheel contact, all divided by fixed physical
 scales and with no track identity. The reward is progress minus penalties for impacts, recovery steps,
 getting stuck and action magnitude.

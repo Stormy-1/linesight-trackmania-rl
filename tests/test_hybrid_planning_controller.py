@@ -7,7 +7,7 @@ from trackmania_rl.hybrid_controller import (
     PlannedCenterlineControllerConfig,
 )
 from trackmania_rl.hybrid_planner import LocalTrajectoryPlannerConfig, plan_local_trajectory
-from trackmania_rl.hybrid_simulator import synthetic_centerline_geometry
+from trackmania_rl.experiments.hybrid_simulator import synthetic_centerline_geometry
 from trackmania_rl.hybrid_state import build_centerline_geometry, make_track_relative_state
 
 

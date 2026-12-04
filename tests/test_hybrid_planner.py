@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from trackmania_rl.hybrid_planner import predictive_risk_features
-from trackmania_rl.hybrid_simulator import synthetic_centerline_geometry
+from trackmania_rl.experiments.hybrid_simulator import synthetic_centerline_geometry
 from trackmania_rl.hybrid_state import make_track_relative_state
 
 

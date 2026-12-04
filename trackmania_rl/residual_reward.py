@@ -20,7 +20,10 @@ from dataclasses import dataclass
 import numpy as np
 
 FINISHED = "Finished"
-STUCK = "Stuck_Cutoff_2s"
+STUCK = "Stuck_Cutoff"
+# Runs logged before 2026-12-05 used this label for the same event, whatever the cutoff (6 s in practice).
+LEGACY_STUCK = "Stuck_Cutoff_2s"
+STUCK_TERMINATIONS = frozenset({STUCK, LEGACY_STUCK})
 TMI_DISRUPT = "TMI_Disrupt"
 
 
@@ -110,9 +113,10 @@ def build_transitions(records: list[StepRecord], termination: str, config: Rewar
     next_obs = observations[1:]
     flags = np.array([r.residual_active for r in records], dtype=bool)
     obs, acts, active, next_active = observations[:-1], actions[:-1], flags[:-1], flags[1:]
-    if termination in (FINISHED, STUCK):
+    stuck = termination in STUCK_TERMINATIONS
+    if termination == FINISHED or stuck:
         # The final step ends the episode: no future value after it.
-        final_reward = -config.stuck_penalty if termination == STUCK else 0.0
+        final_reward = -config.stuck_penalty if stuck else 0.0
         obs = np.concatenate([obs, observations[-1:]])
         acts = np.concatenate([acts, actions[-1:]])
         rewards = np.append(rewards, final_reward - config.residual_penalty * float(np.sum(np.square(actions[-1]))))
