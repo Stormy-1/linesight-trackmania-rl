@@ -39,8 +39,9 @@ from trackmania_rl.hybrid_controller import (
     RecoveryAwareCenterlineControllerConfig,
 )
 from trackmania_rl.hybrid_live import HybridLivePolicy, HybridLivePolicyConfig
-from trackmania_rl.hybrid_mpc import ShortHorizonMPCConfig, ShortHorizonMPCController
+from trackmania_rl.experiments.hybrid_mpc import ShortHorizonMPCConfig, ShortHorizonMPCController
 from trackmania_rl.hybrid_state import build_centerline_geometry
+from trackmania_rl.residual_reward import STUCK
 from trackmania_rl.hybrid_track_profile import TrackProfileConfig, build_track_speed_profile
 from trackmania_rl.speed_model import learned_base_speed, load_speed_model
 from trackmania_rl.grip_model import load_grip_model
@@ -140,7 +141,7 @@ def summarize_run(
     elif float(end_race_stats.get("race_time_for_ratio", 0.0)) >= (max_race_s - RACE_LIMIT_MARGIN_S) * 1000:
         cause = f"Timeout_{max_race_s:.0f}s"
     else:
-        cause = "Stuck_Cutoff_2s"
+        cause = STUCK
     return {
         "finished": finished,
         "termination": cause,
@@ -161,7 +162,10 @@ def campaign_meta(stem: str) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    # No prefix abbreviations: run_test_set.py checks --extra for per-map flags by their full names.
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False
+    )
     parser.add_argument("--track", default="A01", choices=sorted(TRACKS))
     parser.add_argument("--map", default=None, help="any campaign map stem, e.g. B07-Race (overrides --track)")
     parser.add_argument(

@@ -242,7 +242,7 @@ def test_step_rewards_pay_progress_and_charge_events():
 
 @pytest.mark.parametrize(
     ("termination", "length", "last_terminal"),
-    [("Finished", 4, True), ("Stuck_Cutoff_2s", 4, True), ("Timeout_90s", 3, False)],
+    [("Finished", 4, True), ("Stuck_Cutoff", 4, True), ("Stuck_Cutoff_2s", 4, True), ("Timeout_90s", 3, False)],
 )
 def test_transitions_end_by_termination(termination, length, last_terminal):
     records = [record(float(i)) for i in range(4)]

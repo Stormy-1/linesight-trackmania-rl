@@ -93,7 +93,7 @@ uses the foundational checkpoint read-only with training disabled, and refuses
 to reuse an existing output directory. It performs one uncaptured warm-up and
 then six measured A01 runs: four fit runs and two held-out runs with distinct
 seeds. Analyze only complete per-run files with
-`scripts/evaluate_hybrid_randomized_action_response.py`; the evaluator keeps
+`scripts/experiments/evaluate_hybrid_randomized_action_response.py`; the evaluator keeps
 fit and held-out files disjoint, requires per-action randomized-transition
 quotas, and always reports `promotion_allowed=false`.
 

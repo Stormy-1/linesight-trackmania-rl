@@ -70,7 +70,8 @@ The stack drives, and a small TD3 policy adds Δsteering (±0.25) and Δtarget s
 - **Observation (39-D):** the track-relative state, the base command, lookahead geometry, 13 virtual-lidar rays and
   wheel contact.
 - **Reward:** progress, minus penalties for impacts, recovery and getting stuck.
-- **Shield:** the policy is switched off while a safety layer owns the car.
+- **Shield:** the policy is switched off while a safety layer owns the car (recovery, slip guard, reverse).
+  It still acts while the car is in the air: an airborne shield was tried and is off by default.
 
 The design choices that made it train:
 
@@ -242,6 +243,7 @@ trackmania_rl/
   residual_observation.py, residual_action.py, residual_reward.py,
   residual_td3.py, residual_training.py      residual RL
   tmi_interaction/          game connection (from Linesight) + unattended launch keys
+  experiments/              offline simulator, MPC and rollout tools from before the live stack (not used live)
 scripts/
   run_hybrid_controller_live.py   drive one map live
   run_test_set.py, report_test_set.py, make_map_split.py   evaluation protocol
@@ -249,6 +251,7 @@ scripts/
   build_speed_dataset.py, train_speed_model.py, fit_grip_model.py,
   build_range_sensor.py, measure_gravity.py                learned models
   burn_in_residual_critic.py, train_residual.py, retrain_residual_offline.py   RL
+  experiments/                    offline controller and recovery studies (with tests in tests/experiments/)
 eval_results/               every result quoted here (per-step CSV logs, models, reports)
 tests/                      pytest suite
 ```
