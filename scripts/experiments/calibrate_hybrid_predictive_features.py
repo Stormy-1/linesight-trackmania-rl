@@ -18,7 +18,7 @@ from typing import Any
 
 import numpy as np
 
-from trackmania_rl.hybrid_planner import PredictiveRiskFeatures, predictive_risk_features
+from trackmania_rl.experiments.hybrid_planner import PredictiveRiskFeatures, predictive_risk_features
 from trackmania_rl.experiments.hybrid_rollout import load_rollout_csv
 from trackmania_rl.hybrid_state import CenterlineGeometry, build_centerline_geometry, make_track_relative_state
 

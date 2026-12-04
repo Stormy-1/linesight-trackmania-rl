@@ -18,7 +18,7 @@ from typing import Any
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineSpeedGovernor,
     ConservativeCenterlineSpeedGovernorConfig,
     ConservativeControllerConfig,

@@ -35,7 +35,7 @@ from scripts.experiments.compare_hybrid_disturbed_replay import (
     select_source_anchors,
 )
 from scripts.experiments.evaluate_hybrid_speed_candidates import load_calibration
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     ConservativeControllerConfig,
     RecoveryAwareCenterlineController,

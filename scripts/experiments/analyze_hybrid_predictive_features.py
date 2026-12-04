@@ -16,8 +16,8 @@ from typing import Any
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController
-from trackmania_rl.hybrid_planner import PredictiveRiskFeatures, predictive_risk_features
+from trackmania_rl.experiments.baseline_controllers import ConservativeCenterlineController
+from trackmania_rl.experiments.hybrid_planner import PredictiveRiskFeatures, predictive_risk_features
 from trackmania_rl.experiments.hybrid_simulator import ClosedLoopConfig, simulate_closed_loop
 from trackmania_rl.hybrid_state import build_centerline_geometry
 

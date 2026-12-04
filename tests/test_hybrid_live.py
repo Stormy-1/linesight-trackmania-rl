@@ -6,7 +6,8 @@ import numpy as np
 import pytest
 
 from config_files.inputs_list import inputs as ACTION_INPUTS
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController, ControllerCommand
+from trackmania_rl.hybrid_controller import ControllerCommand
+from trackmania_rl.experiments.baseline_controllers import ConservativeCenterlineController
 from trackmania_rl.hybrid_live import DiscreteActionAdapter, HybridLivePolicy, action_index
 
 ROOT = Path(__file__).resolve().parents[1]

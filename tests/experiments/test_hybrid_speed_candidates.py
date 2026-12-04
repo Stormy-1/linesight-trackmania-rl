@@ -7,7 +7,7 @@ from scripts.experiments.evaluate_hybrid_speed_candidates import (
     build_report,
     derive_candidates,
 )
-from trackmania_rl.hybrid_controller import ConservativeControllerConfig
+from trackmania_rl.experiments.baseline_controllers import ConservativeControllerConfig
 
 
 def _calibration_fixture():

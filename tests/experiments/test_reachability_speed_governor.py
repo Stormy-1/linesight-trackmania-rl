@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts.experiments.compare_reachability_speed_governor import build_report
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     ConservativeCenterlineSpeedGovernor,
     ConservativeCenterlineSpeedGovernorConfig,

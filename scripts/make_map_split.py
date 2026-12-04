@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 MANIFEST = ROOT / "maps" / "official_manifest.json"
 SPLIT_FILE = ROOT / "maps" / "map_split.json"
 SEED = 20261112
-STATUS_TAG = "v3b"  # the full-campaign pass (HANDOVER §65) gives "currently finishes"
+STATUS_TAG = "v3b"  # the full-campaign pass (RESULTS.md §4) gives "currently finishes"
 
 # Tuned on: the five story maps, plus A02 and B09, which got per-map pace-note experiments.
 DEV_MAPS = ("A01-Race", "A03-Race", "A05-Race", "A07-Race", "A11-Race", "A02-Race", "B09-Acrobatic")

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts.experiments.compare_recovery_aware_controller import build_report
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     ConservativeControllerConfig,
     RecoveryAwareCenterlineController,

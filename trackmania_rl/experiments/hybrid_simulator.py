@@ -16,10 +16,8 @@ from itertools import pairwise
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import (
-    ConservativeCenterlineController,
-    ControllerCommand,
-)
+from trackmania_rl.hybrid_controller import ControllerCommand
+from trackmania_rl.experiments.baseline_controllers import ConservativeCenterlineController
 from trackmania_rl.experiments.hybrid_diagnostics import (
     identify_divergence_recovery_events,
     summarize_progress_sections,

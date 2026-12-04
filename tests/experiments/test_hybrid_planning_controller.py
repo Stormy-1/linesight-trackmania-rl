@@ -2,11 +2,11 @@ import unittest
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     PlannedCenterlineController,
     PlannedCenterlineControllerConfig,
 )
-from trackmania_rl.hybrid_planner import LocalTrajectoryPlannerConfig, plan_local_trajectory
+from trackmania_rl.experiments.hybrid_planner import LocalTrajectoryPlannerConfig, plan_local_trajectory
 from trackmania_rl.experiments.hybrid_simulator import synthetic_centerline_geometry
 from trackmania_rl.hybrid_state import build_centerline_geometry, make_track_relative_state
 

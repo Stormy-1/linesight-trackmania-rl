@@ -26,7 +26,7 @@ if __package__ in (None, ""):
     if str(workspace_root) not in sys.path:
         sys.path.insert(0, str(workspace_root))
 
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     ConservativeControllerConfig,
 )

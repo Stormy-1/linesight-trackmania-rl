@@ -1,6 +1,6 @@
 """Turn a set of live runs into the evaluation results table.
 
-Metrics (HANDOVER §67):
+Metrics (README.md, "Evaluation protocol"):
 - finish rate: maps finished / maps driven (the headline).
 - completion: % of the official line covered (partial credit on failures).
 - time ratio: our race time / the official replay's race time (finished maps only; lower is better).

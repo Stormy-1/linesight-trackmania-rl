@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from trackmania_rl.hybrid_controller import ControllerCommand
-from trackmania_rl.hybrid_planner import LocalTrajectoryPlan, LocalTrajectoryPlannerConfig, plan_local_trajectory
+from trackmania_rl.experiments.hybrid_planner import LocalTrajectoryPlan, LocalTrajectoryPlannerConfig, plan_local_trajectory
 from trackmania_rl.hybrid_state import (
     CenterlineGeometry,
     TrackRelativeState,

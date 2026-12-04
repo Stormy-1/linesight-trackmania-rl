@@ -19,7 +19,10 @@ try:
     from scripts.experiments.evaluate_hybrid_speed_candidates import derive_candidates, load_calibration
 except ModuleNotFoundError:  # Running this file directly puts ``scripts`` first on sys.path.
     from evaluate_hybrid_speed_candidates import derive_candidates, load_calibration
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController, ConservativeControllerConfig
+from trackmania_rl.experiments.baseline_controllers import (
+    ConservativeCenterlineController,
+    ConservativeControllerConfig,
+)
 from trackmania_rl.experiments.hybrid_simulator import ClosedLoopConfig, ClosedLoopResult, simulate_closed_loop
 from trackmania_rl.hybrid_state import build_centerline_geometry
 

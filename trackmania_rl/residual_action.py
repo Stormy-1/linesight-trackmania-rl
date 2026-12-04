@@ -13,7 +13,7 @@ car (recovery mode, the slip guard, the unstick reverse). Those keep their
 hand-checked behaviour, and the policy only learns to refine nominal driving.
 With a zero residual the command is bit-for-bit the base command.
 
-Optional physics shield (HANDOVER §82; **off by default**: on the rl_train maps it cost more than it
+Optional physics shield (ARCHITECTURE.md §10; **off by default**: on the rl_train maps it cost more than it
 saved, 1/6 finishes vs 3/6 without it, because a jump's "required" speed is the pro's speed, not a true
 minimum: lowering it is fatal on a marginal jump (A06) and what got C05 over an overshot one):
 

@@ -1,7 +1,7 @@
 """Robustness report: finish rates over several perturbed runs per map, and a paired comparison.
 
 A single deterministic run per map flips between finish and fail at knife-edge jumps
-(HANDOVER §70, §82). The robustness evaluation drives every map N times with small seeded
+(RESULTS.md §1). The robustness evaluation drives every map N times with small seeded
 steering noise (``--steer-noise``, ``--perturb-seed``; run k sees the same noise stream for
 every version), so each version gets a finish *rate*, and two versions can be compared run by
 run with an exact sign test on the discordant (map, run) pairs.

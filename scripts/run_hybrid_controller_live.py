@@ -31,10 +31,10 @@ sys.path.insert(0, str(BASE_DIR / "scripts"))
 from evaluate_checkpoints import TRACKS
 
 from config_files import config_copy
-from trackmania_rl.hybrid_controller import (
+from trackmania_rl.hybrid_controller import PurePursuitController
+from trackmania_rl.experiments.baseline_controllers import (
     ConservativeCenterlineController,
     ConservativeControllerConfig,
-    PurePursuitController,
     RecoveryAwareCenterlineController,
     RecoveryAwareCenterlineControllerConfig,
 )

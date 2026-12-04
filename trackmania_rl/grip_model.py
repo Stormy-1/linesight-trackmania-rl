@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-# Labelling and sample filters (chosen from the dev-map logs; see HANDOVER §69).
+# Labelling and sample filters (chosen from the dev-map logs; see ARCHITECTURE.md §7).
 WIDE_HORIZON_STEPS = 20  # 1.0 s at 50 ms per step
 WIDE_RISE_M = 1.5  # outward lateral error grows by this much ...
 WIDE_LEVEL_M = 2.5  # ... and ends outside this offset

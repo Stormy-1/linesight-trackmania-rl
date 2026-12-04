@@ -15,7 +15,8 @@ from typing import Any, Iterable, Mapping
 
 import numpy as np
 
-from trackmania_rl.hybrid_controller import ConservativeCenterlineController, ControllerCommand
+from trackmania_rl.hybrid_controller import ControllerCommand
+from trackmania_rl.experiments.baseline_controllers import ConservativeCenterlineController
 from trackmania_rl.experiments.hybrid_rollout import RolloutSample
 from trackmania_rl.experiments.hybrid_simulator import ClosedLoopConfig, ClosedLoopResult, simulate_closed_loop
 from trackmania_rl.hybrid_state import (

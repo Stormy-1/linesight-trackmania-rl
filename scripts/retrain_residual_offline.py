@@ -1,4 +1,4 @@
-"""Offline TD3 on already-collected residual data, plus diagnostics (Step 4, HANDOVER §79).
+"""Offline TD3 on already-collected residual data, plus diagnostics (ARCHITECTURE.md §9, "Anchor strength").
 
 Continues training a checkpoint (critic + actor) on a fixed buffer: the zero-residual seed runs
 plus a live training run's episodes. No game. Used to try a learner change (e.g. the anchor off)
