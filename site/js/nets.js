@@ -83,7 +83,7 @@ function drawMap(ctx, [w, h], net, i) {
   ctx.clearRect(0, 0, w, h);
   ctx.strokeStyle = "#2a2e35"; ctx.lineWidth = 3; ctx.beginPath();
   line.forEach(([x, z], k) => ctx[k ? "lineTo" : "moveTo"](...P(x, z))); ctx.stroke();
-  const [cx, cz] = net.key === "td3" ? [d.x[i], d.z[i]] : [d.x[i], d.z[i]];
+  const [cx, cz] = [d.x[i], d.z[i]];
   ctx.fillStyle = "rgba(255,176,0,.25)"; ctx.beginPath(); ctx.arc(...P(cx, cz), 9, 0, 7); ctx.fill();
   ctx.fillStyle = "#ffb000"; ctx.beginPath(); ctx.arc(...P(cx, cz), 4, 0, 7); ctx.fill();
 }
@@ -128,6 +128,7 @@ export function mountNets() {
   async function select(key) {
     tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.net === key)));
     const request = ++state.request;
+    state.net = null;                              // stop the old net's playback from overwriting the note below
     el("nets-note").textContent = "Loading the network…";
     try {
       cache[key] ||= load(key);
