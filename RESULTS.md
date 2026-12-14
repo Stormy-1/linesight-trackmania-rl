@@ -224,8 +224,10 @@ The hybrid stack finished all five of those maps (§2 and `eval_results/hybrid_l
 
 The best Hockolicious time is 54.00 s, set during training (`eval_results/era1/hock_54_000/`: the run's keys and
 recorded Q-values); 54.06 s above is the best greedy evaluation run. Replaying those keys in the game reproduces 54.00 s,
-and the 10.64M-frame network, saved 3 minutes after the run, picks the pressed key on 94.3% of its 1080 steps
-(`scripts/capture_iqn_replay.py`, `capture.json`). The site's "Inside the networks" tab shows that replay.
+and the 10.64M-frame network, saved 3 minutes after the run, picks the pressed key on 94.6% of its 1080 steps
+(`scripts/capture_iqn_replay.py`, `capture.json`). The site's "Inside the networks" tab shows that replay. A second
+replay gave the same physics state at every step. Only the rendered frames differed: 1.4% of pixels, by 0.18 grey
+levels on average. That moved agreement between 94.3% and 94.6%.
 
 ## 6. Learned-model validation
 

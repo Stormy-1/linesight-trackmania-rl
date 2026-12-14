@@ -4,7 +4,7 @@
   "recorded_time_ms": 54000,
   "steps": 1080,
   "recorded_steps": 1080,
-  "top_choice_agreement": 0.9425925925925925,
+  "top_choice_agreement": 0.9462962962962963,
   "gate_passed": true,
   "checkpoint": "save\\hocko_v1\\weights1.torch",
   "checkpoint_sha256": "2af5960af43b8a50a752bce4c520efd4a07efbf2d9b3717c4330166e440f0003"
