@@ -79,6 +79,17 @@ def _read_run(csv_path: Path, stride: int = 1) -> dict:
     return cols
 
 
+def _read_rays(csv_path: Path) -> dict:
+    """The virtual lidar as logged: sensor yaw and 13 ranges per 50 ms step (-90° left ... +90° right, max 60 m)."""
+    with open(csv_path, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    names = [k for k in rows[0] if k.startswith("range_")]
+    assert len(names) == 13, names
+    return {"yaw": [round(float(r["sensor_yaw_rad"]), 3) for r in rows],
+            "ray_deg": [int(n.removeprefix("range_")) for n in names],
+            "rays": [[float(r[n]) for n in names] for r in rows]}
+
+
 def _run_meta(summary: dict, k: int) -> dict:
     r = summary["runs"][k - 1]
     return {"run": k, "finished": bool(r["finished"]), "time": r["race_time_s"],
@@ -117,6 +128,7 @@ def build_replays() -> None:
     k = _paired_run("B07-Race", base_finishes=False)
     hero = {"map": "B07-Race", "label": "td3_v3", **_run_meta(_summary(hero_dir), k),
             **_read_run(hero_dir / f"run{k:02d}.csv"),
+            **_read_rays(hero_dir / f"run{k:02d}.csv"),
             "jumps": _summary(hero_dir)["jumps"],
             "source": f"eval_results/hybrid_live/B07-Race_test_v9_rl_rob/run{k:02d}.csv"}
     stories = {"b07": {"map": "B07-Race", "pair": _paired_run("B07-Race", base_finishes=False)},

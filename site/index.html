@@ -26,8 +26,8 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24 C 11 6, 21 26, 28 8"/></svg>Linesight
     </a>
     <nav aria-label="Sections">
-      <a href="#era1">Deep RL</a><a href="#stack">Robotics</a><a href="#drive">How it drives</a><a href="#models">Learned models</a>
-      <a href="#rl">Residual RL</a><a href="#results">Results</a>
+      <a href="#built">What I built</a><a href="#era1">Deep RL</a><a href="#stack">Robotics</a><a href="#drive">How it drives</a><a href="#models">Learned models</a>
+      <a href="#rl">Residual RL</a><a href="#nets">Networks</a><a href="#results">Results</a>
     </nav>
     <a class="gh" href="https://github.com/Stormy-1/linesight-trackmania-rl">Code on GitHub</a>
   </div>
@@ -36,7 +36,7 @@
 <main>
 <!-- 1. HERO -------------------------------------------------------------- -->
 <section id="top" class="hero">
-  <canvas id="hero3d" aria-label="3D replay of a logged run on B07-Race, a held-out map"></canvas>
+  <canvas id="hero3d" aria-label="3D replay of a logged run on B07-Race, a held-out map: its logged positions as points, and the car's 13 virtual-lidar rays as recorded"></canvas>
   <div class="wrap hero-copy" data-enter>
     <p class="kicker">TrackMania Nations Forever · self-driving</p>
     <h1>Robotics generalised where end-to-end RL didn't.</h1>
@@ -57,16 +57,54 @@
   </div>
 </section>
 
-<!-- 1b. READ FIRST ---------------------------------------------------------- -->
-<section id="read-first" class="ruled">
+<!-- 1b. WHAT I BUILT ---------------------------------------------------------- -->
+<section id="built" class="ruled">
   <div class="wrap">
-    <p class="kicker">Read the numbers with these limits</p>
-    <div class="cols">
-      <div><h3>The test set was looked at seven times</h3><p>v4, v5, v6, v7, v8_rl, a robustness re-run, v9_rl. After v6, two test maps' failure logs prompted the gravity measurement: a general physics fix, still a mild leak.</p></div>
-      <div><h3>Ten maps can't show a small RL effect</h3><p>Three maps carry every discordant pair. The design detects a gain only if it is about +17 to +20 points of finish rate; more runs per map wouldn't change that.</p></div>
-      <div><h3>27/63 is one run per map</h3><p>The campaign pass was a single run each, and the stack had been developed on 5 of those 63 maps.</p></div>
-      <div><h3>Collisions are inferred, and the car is slow</h3><p>The game reports no collisions: an impact is a speed drop over 4 m/s in 50 ms. Finished maps take 1.4–1.6× the pro's time.</p></div>
-    </div>
+    <h2>What I built</h2>
+    <p class="gist">A self-driving car for a racing game, built the way real robots are built: it works out where it
+      is, plans how fast to take each part of the track, and steers along a racing line. Machine learning replaced
+      the guessed numbers in that system, and reinforcement learning was tested on top of it, on maps it had never
+      seen.</p>
+    <ol class="ledger">
+      <li>
+        <a class="led-num" href="#stack">27<span>/63</span></a>
+        <div>
+          <h3><a href="#stack">A robotics stack that generalises</a></h3>
+          <p>Finished 27 of the 63 campaign maps in one run each, after being developed on only 5 of them.</p>
+          <ul class="tags"><li>Localisation</li><li>Speed planning</li><li>Pure pursuit control</li><li>Safety layers</li></ul>
+        </div>
+      </li>
+      <li>
+        <a class="led-num" href="#models">0.81</a>
+        <div>
+          <h3><a href="#models">Learned models instead of guesses</a></h3>
+          <p>A neural network predicts how fast pros take each point of a track: correlation 0.81 on maps it never
+            saw, against 0.33 for the old hand-written rule.</p>
+          <ul class="tags"><li>PyTorch MLP</li><li>Logistic regression</li><li>System identification</li></ul>
+        </div>
+      </li>
+      <li>
+        <a class="led-num" href="#rl">2<span> eras</span></a>
+        <div>
+          <h3><a href="#era1">Deep reinforcement learning, twice</a></h3>
+          <p>First an agent that learned one track from screen pixels (about 54 s on Hockolicious). Then a policy
+            that learned small live corrections on top of the robotics stack: 27 against 25 of 100 held-out runs,
+            no significant gain (p = 0.82).</p>
+          <ul class="tags"><li>IQN (distributional deep Q-learning)</li><li>Residual TD3</li><li>Reward design</li></ul>
+        </div>
+      </li>
+      <li>
+        <a class="led-num" href="#results">10<span>×10</span></a>
+        <div>
+          <h3><a href="#results">An evaluation that can say no</a></h3>
+          <p>Ten held-out maps, driven ten times each with and without RL, compared run against run. It is why the
+            RL result is reported as a null, not a win.</p>
+          <ul class="tags"><li>Fixed train/test split</li><li>Paired sign tests</li><li>Power analysis</li></ul>
+        </div>
+      </li>
+    </ol>
+    <p class="fine built-note">Every number here comes from logged runs in the repository. Read them with
+      <a href="#limits">their limits</a>.</p>
   </div>
 </section>
 
@@ -75,6 +113,10 @@
   <div class="wrap">
     <p class="kicker">Era 1 · Deep RL from pixels</p>
     <h2>One track, mastered. Every other track, failed.</h2>
+    <aside class="plain"><b>In plain words</b>
+      <p>The first version learned to drive by trial and error, seeing only the screen, the way a person learns a
+        video game. After 10.6 million frames of practice it was fast on the one track it trained on, but it could
+        not drive tracks it had never seen.</p></aside>
     <div class="split">
       <div class="prose">
         <p>The project began with <a href="https://github.com/Linesight-RL/linesight">Linesight</a>'s Implicit
@@ -108,19 +150,22 @@
           <thead><tr><th>Checkpoint</th><th>Hockolicious (trained)</th><th>5 other campaign maps</th></tr></thead>
           <tbody></tbody>
         </table>
-        <p>All 8 finishes at 10.6M frames came on one map, A03. Fine-tuning on six maps at once was worse: the
-          training loss fell while the driving collapsed everywhere, Hockolicious included. The replay buffer filled
-          with failed runs and overwrote what the agent knew.</p>
+        <p>All 8 finishes at 10.6M frames came on one map, A03.</p>
         <p class="takeaway">End-to-end RL can learn one track superbly but needs far more data to generalise. So the
           driving went to a robotics stack, and RL was kept for what it could add on top.</p>
       </div>
     </div>
 
-    <div class="reel" aria-label="Era 1 clips">
-      <video data-src="media/era1_parallel.mp4" poster="media/era1_parallel.jpg" muted loop playsinline preload="none" aria-label="Two game instances collecting experience in parallel"></video>
-      <video data-src="media/era1_cloud.mp4" poster="media/era1_cloud.jpg" muted loop playsinline preload="none" aria-label="Training on a cloud VM, 10.6 million frames"></video>
-      <video data-src="media/era1_bestruns.mp4" poster="media/era1_bestruns.jpg" muted loop playsinline preload="none" aria-label="Saved best runs in the 54 second range"></video>
-    </div>
+    <details class="deep">
+      <summary>Under the hood: why fine-tuning on more maps made it worse, and three more clips</summary>
+      <p>Fine-tuning on six maps at once was worse: the training loss fell while the driving collapsed everywhere,
+        Hockolicious included. The replay buffer filled with failed runs and overwrote what the agent knew.</p>
+      <div class="reel" aria-label="Era 1 clips">
+        <video data-src="media/era1_parallel.mp4" poster="media/era1_parallel.jpg" muted loop playsinline preload="none" aria-label="Two game instances collecting experience in parallel"></video>
+        <video data-src="media/era1_cloud.mp4" poster="media/era1_cloud.jpg" muted loop playsinline preload="none" aria-label="Training on a cloud VM, 10.6 million frames"></video>
+        <video data-src="media/era1_bestruns.mp4" poster="media/era1_bestruns.jpg" muted loop playsinline preload="none" aria-label="Saved best runs in the 54 second range"></video>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -129,6 +174,10 @@
   <div class="wrap">
     <p class="kicker">The switch · A robotics stack</p>
     <h2>Sense, plan, act. Developed on 5 maps, finished 27 of 63.</h2>
+    <aside class="plain"><b>In plain words</b>
+      <p>Instead of learning everything from scratch, the second version drives the way a self-driving car does. It
+        knows where it is on a racing line drawn in advance, decides how fast each part of the track can be taken,
+        and steers towards a point a little way ahead. That worked on maps it had never been tuned for.</p></aside>
     <ol class="pipeline" aria-label="Control loop, every 50 ms of game time">
       <li><b>Sense</b><span>Pose from the game · map matching on the official-replay line · virtual lidar</span></li>
       <li><b>Plan</b><span>Speed profile: corner limit, braking pass, jump physics</span></li>
@@ -148,6 +197,44 @@
         <video data-src="media/stack_campaign.mp4" poster="media/stack_campaign.jpg" muted loop playsinline preload="none"></video>
       </figure>
     </div>
+    <div class="toolkit" id="toolkit">
+      <h3>The robotics toolkit, and where each part lives</h3>
+      <table>
+        <thead><tr><th scope="col">What a robot needs</th><th scope="col">How this car does it</th><th scope="col">Code</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Localisation</th><td>The game reports the car's exact position. <b>Map matching</b> then
+            places it on the racing line: how far along, how far off to the side, at what angle. It searches only
+            about 100 m around the last match, so it never jumps to a crossing part of the track.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/hybrid_live.py">hybrid_live.py</a></td></tr>
+          <tr><th scope="row">Mapping</th><td>A <b>block map</b> read from each map file: a grid of 32 × 8 × 32 m
+            cells covering all 242 block types, so the code knows what is built where.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/hybrid_block_map.py">hybrid_block_map.py</a></td></tr>
+          <tr><th scope="row">Path planning</th><td>The <b>racing line</b> comes from the official replay that ships
+            with each map, resampled every 0.5 m.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/scripts/build_official_centerlines.py">build_official_centerlines.py</a></td></tr>
+          <tr><th scope="row">Speed planning</th><td>A <b>target speed</b> for every point: a corner limit from the
+            learned models, a backward braking pass, and jump physics.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/hybrid_track_profile.py">hybrid_track_profile.py</a></td></tr>
+          <tr><th scope="row">Control</th><td><b>Pure pursuit</b> steers at a point on the line ahead, with a
+            steering cap that shrinks at high speed.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/hybrid_controller.py">hybrid_controller.py</a></td></tr>
+          <tr><th scope="row">Actuation</th><td>The game only takes keys. <b>Sigma-delta modulation</b> turns smooth
+            steering and throttle into presses of 12 key combinations.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/hybrid_live.py">hybrid_live.py</a></td></tr>
+          <tr><th scope="row">Perception</th><td>A <b>virtual lidar</b>: 13 rays cast over obstacle shapes learned from
+            pro ghosts. It feeds the RL policy, not a safety rule.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/range_sensor.py">range_sensor.py</a></td></tr>
+          <tr><th scope="row">Safety</th><td><b>Recovery mode, unstick and reverse, and a slip guard</b> take over
+            when the normal controller can't cope.</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/hybrid_live.py">hybrid_live.py</a></td></tr>
+          <tr><th scope="row">System identification</th><td>The <b>grip limit</b> is fitted from the car's own logs,
+            and <b>gravity</b> was measured from free fall in pro ghosts: 24.87 m/s².</td>
+            <td><a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/trackmania_rl/grip_model.py">grip_model.py</a>,
+              <a href="https://github.com/Stormy-1/linesight-trackmania-rl/blob/main/scripts/measure_gravity.py">measure_gravity.py</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="campaign" id="campaign" aria-label="All 63 campaign maps; finished maps are highlighted"></div>
     <p class="legend"><i class="sw ok"></i>finished <i class="sw no"></i>did not finish · click any map to replay its run</p>
 
@@ -174,6 +261,10 @@
   <div class="wrap">
     <p class="kicker">How it drives · A05-Race, a dev map</p>
     <h2>Steer at a point ahead. Plan the speed for what's coming.</h2>
+    <aside class="plain"><b>In plain words</b>
+      <p>Imagine holding a stick out in front of the car and always steering towards the spot where it touches the
+        racing line. The faster you go, the longer the stick. The speed is planned in advance: slow enough for sharp
+        corners, fast enough to clear jumps.</p></aside>
     <p class="intro">A logged run of the base stack on A05 (learned speed and grip models on, no RL), finished in
       20.32 s. The steering geometry is recomputed here from the logged pose with the controller's own constants; the
       speed plan was rebuilt by the project's Python code and matches the logged targets.</p>
@@ -212,10 +303,13 @@
           <span class="key k-hand">hand-set rule</span> <span class="key k-speed">car's speed</span> · click to jump there</p>
       </div>
       <svg id="drive-plan" class="chart" role="img" aria-label="Target speed, corner limit and the car's logged speed along A05-Race"></svg>
-      <p class="fine plan-note">The learned speed model gives each point a corner limit, capped by the grip model. A backward
-        pass then lowers any point the car could not brake down from in time (15 m/s²). Jumps are physics: the line's
-        flight arc gives the take-off speed (gravity 24.9 m/s²), held as a floor and a ceiling over the run-up (shaded).
-        The dashed line is the same plan with the old hand-set curvature rule.</p>
+      <details class="deep">
+        <summary>Under the hood: how the plan is computed</summary>
+        <p class="fine plan-note">The learned speed model gives each point a corner limit, capped by the grip model. A backward
+          pass then lowers any point the car could not brake down from in time (15 m/s²). Jumps are physics: the line's
+          flight arc gives the take-off speed (gravity 24.9 m/s²), held as a floor and a ceiling over the run-up (shaded).
+          The dashed line is the same plan with the old hand-set curvature rule.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -225,31 +319,35 @@
   <div class="wrap">
     <p class="kicker">Learning the numbers</p>
     <h2>Hand-set constants, replaced by models fit to data.</h2>
+    <aside class="plain"><b>In plain words</b>
+      <p>Some numbers in the driving rules were guesses, like how fast a corner can be taken. They were replaced by
+        small models trained on data: pro players' replays and the car's own driving logs. Each model was scored on
+        maps it had not been trained on.</p></aside>
     <p class="intro">Every learned model is validated across maps: the maps it is scored on are never the maps it was fit on.</p>
     <div class="cards">
       <article class="card">
         <h3>Speed model</h3>
         <p class="what">An MLP on 18 track-geometry features (curvature ahead, slopes, crests, jumps) predicts how fast a pro drives each point. Data: 139,063 points from the official replays.</p>
         <div class="vs"><div><span>hand rule</span><b>r 0.33</b></div><div><span>learned</span><b class="up">r 0.81</b></div></div>
-        <p class="fine">5-fold CV by map. MAE 34.1 → 11.7 m/s. Test maps, scored once: r 0.84.</p>
+        <details class="deep card-deep"><summary>How it was checked</summary><p class="fine">5-fold CV by map. MAE 34.1 → 11.7 m/s. Test maps, scored once: r 0.84.</p></details>
       </article>
       <article class="card">
         <h3>Grip limit</h3>
         <p class="what">A logistic model of "runs wide", fit on 32,210 cornering steps from this car's own logs, caps corner speed where pros drift and this car can't.</p>
         <div class="vs"><div><span>speed alone</span><b>AUC 0.708</b></div><div><span>learned</span><b class="up">AUC 0.754</b></div></div>
-        <p class="fine">Leave-one-map-out, 54 maps. Demand alone (v²·|k|) scores the same AUC, 0.754. Single run on test maps: wall hits 11 → 2.</p>
+        <details class="deep card-deep"><summary>How it was checked</summary><p class="fine">Leave-one-map-out, 54 maps. Demand alone (v²·|k|) scores the same AUC, 0.754. Single run on test maps: wall hits 11 → 2.</p></details>
       </article>
       <article class="card">
         <h3>Gravity</h3>
         <p class="what">Jump speeds come from a parabola fit, so gravity matters. It was measured from free fall in pro ghosts.</p>
         <div class="vs"><div><span>old guess</span><b>15.4 m/s²</b></div><div><span>measured</span><b class="up">24.87 m/s²</b></div></div>
-        <p class="fine">2,328 samples, 53 maps. Predicted / pro jump speed: 0.80 → 1.01.</p>
+        <details class="deep card-deep"><summary>How it was checked</summary><p class="fine">2,328 samples, 53 maps. Predicted / pro jump speed: 0.80 → 1.01.</p></details>
       </article>
       <article class="card">
         <h3>Virtual lidar</h3>
         <p class="what">13 rays over the block map. Each block type's solid parts are learned from where pro ghosts never drive. It feeds the RL policy, not a safety rule.</p>
         <div class="vs"><div><span>ordinary steps</span><b>10%</b></div><div><span>wall hits</span><b class="up">56%</b></div></div>
-        <p class="fine">Share of steps where a ray reads contact. Leave-one-map-out, 43 wall hits.</p>
+        <details class="deep card-deep"><summary>How it was checked</summary><p class="fine">Share of steps where a ray reads contact. Leave-one-map-out, 43 wall hits.</p></details>
       </article>
     </div>
     <p class="takeaway">The models made the car faster and cleaner, but the held-out finish count stayed at 2–3 of 10 in
@@ -262,6 +360,10 @@
   <div class="wrap">
     <p class="kicker">Era 2 · Residual reinforcement learning</p>
     <h2>RL on top of the stack: small corrections, learned live.</h2>
+    <aside class="plain"><b>In plain words</b>
+      <p>Reinforcement learning means learning from reward: try something, see whether it helped, do more of what
+        helped. Here it was never allowed to drive on its own. It could only nudge the steering and the target speed a
+        little, on top of the robotics stack.</p></aside>
     <div class="split">
       <div class="prose">
         <p>A TD3 policy reads a 39-number state (track-relative pose, the stack's own command, lookahead geometry,
@@ -276,7 +378,8 @@
       </figure>
     </div>
 
-    <h3 class="sub">Three generations, each fixing what broke the last</h3>
+    <details class="deep gens-deep">
+    <summary>Under the hood: three training generations, each fixing what broke the last</summary>
     <ol class="gens">
       <li>
         <span class="gen">Before training</span>
@@ -299,6 +402,7 @@
         <p class="fix">20 maps (the 6 plus 14 drawn by a fixed rule, never dev or test), seeded steering noise, 200 live episodes.</p>
       </li>
     </ol>
+    </details>
 
     <div class="chart-card">
       <div class="chart-head">
@@ -312,11 +416,52 @@
   </div>
 </section>
 
+<!-- 5b. INSIDE THE NETWORKS --------------------------------------------------- -->
+<section id="nets" class="ruled">
+  <div class="wrap">
+    <div class="nets-intro">
+    <div>
+    <p class="kicker">Inside the networks</p>
+    <h2>The trained networks, running in your browser.</h2>
+    <aside class="plain"><b>In plain words</b>
+      <p>A neural network is layers of simple calculators. Each one takes the numbers from the layer before, weighs
+        them, adds them up and passes the result on. Below, the project's real trained networks run on inputs logged
+        during real drives. Brighter dots are more active, and the lines show which connections push the answer
+        the most.</p></aside>
+    </div>
+    <canvas id="nets-3d" aria-hidden="true"></canvas>
+    </div>
+    <div class="nets-tabs" role="tablist" aria-label="Network">
+      <button role="tab" aria-selected="true" data-net="td3">Residual RL policy · B07</button>
+      <button role="tab" aria-selected="false" data-net="speed">Speed model · A05</button>
+      <button role="tab" aria-selected="false" data-net="iqn">Era 1 deep RL · Hockolicious 54.00 s</button>
+    </div>
+    <div class="nets-stage">
+      <canvas id="nets-canvas" aria-label="Network diagram: inputs on the left, two hidden layers as grids of units, outputs on the right"></canvas>
+      <div class="nets-side">
+        <canvas id="nets-map" aria-label="Where on the track the network's inputs come from"></canvas>
+        <dl class="readout" id="nets-out"></dl>
+        <p class="nets-note" id="nets-note"></p>
+      </div>
+    </div>
+    <div class="duel-bar">
+      <button id="nets-play" class="play" aria-label="Pause">❚❚</button>
+      <input id="nets-scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the run">
+      <span id="nets-time" class="mono">0.0 s</span>
+    </div>
+    <p class="fine nets-src" id="nets-src"></p>
+  </div>
+</section>
+
 <!-- 6. RESULTS -------------------------------------------------------------- -->
 <section id="results" class="band">
   <div class="wrap">
     <p class="kicker">Held-out results</p>
     <h2>Ten held-out maps. Ten noisy runs each. Compared in pairs.</h2>
+    <aside class="plain"><b>In plain words</b>
+      <p>To check whether the RL nudges helped, each unseen map was driven 10 times with them and 10 times without,
+        with the same small random wobble added both times so each run has a fair twin. Overall they made no reliable
+        difference: they fixed one map and broke another.</p></aside>
     <p class="intro">Each test map was driven 10 times with seeded steering noise (σ 0.05). Run <i>k</i> gets the same
       noise with and without RL, so every run has a twin. These are ghosts of the same run pair from the logs.</p>
 
@@ -386,8 +531,10 @@
     <div class="cols">
       <div><h3>Six test maps never finish</h3><p>B13, C13 and D04 stall in the first 10% in every version; B04, C10 and D07 stall at the same spots. These look like line or geometry problems, out of reach of a ±0.25 correction.</p></div>
       <div><h3>The car is slow</h3><p>Finished maps take about 1.4–1.6× the pro's time. Pros drift through corners at speeds this car and controller can't hold.</p></div>
-      <div><h3>The test set wasn't perfectly blind</h3><p>Nothing was tuned on it, but it was looked at seven times, and after v6 two test maps' failure logs were studied, which led to measuring gravity. A general physics fix, still a mild leak.</p></div>
-      <div><h3>No collision telemetry</h3><p>Contacts are inferred: an impact is a speed drop of more than 4 m/s in 50 ms, which also catches hard landings.</p></div>
+      <div><h3>The test set was looked at seven times</h3><p>v4, v5, v6, v7, v8_rl, a robustness re-run, v9_rl. Nothing was tuned on it, but after v6 two test maps' failure logs were studied, which led to measuring gravity. A general physics fix, still a mild leak.</p></div>
+      <div><h3>Ten maps can't show a small RL effect</h3><p>Three maps carry every discordant pair. The design detects a gain only if it is about +17 to +20 points of finish rate; more runs per map wouldn't change that.</p></div>
+      <div><h3>27/63 is one run per map</h3><p>The campaign pass was a single run each, and the stack had been developed on 5 of those 63 maps.</p></div>
+      <div><h3>No collision telemetry</h3><p>The game reports no collisions. Contacts are inferred: an impact is a speed drop of more than 4 m/s in 50 ms, which also catches hard landings.</p></div>
     </div>
     <div class="links">
       <a class="btn" href="https://github.com/Stormy-1/linesight-trackmania-rl">Read the code</a>

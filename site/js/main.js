@@ -5,6 +5,7 @@ import { mountCampaign } from "./campaign.js";
 import { mountPaired } from "./paired.js";
 import { mountDuel } from "./duel.js";
 import { mountExplainer } from "./explainer.js";
+import { mountNets } from "./nets.js";
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => {
   if (!r.ok) throw new Error(`data/${name}.json: HTTP ${r.status}`);
@@ -24,13 +25,17 @@ async function start() {
   safely("campaign", () => mountCampaign(campaign));
   safely("explainer", () => mountExplainer(explainer));
   safely("td3", () => mountTd3Chart(td3));
+  safely("nets", () => mountNets());
   safely("paired", () => mountPaired(paired));
   safely("duel", () => mountDuel(replays.stories, paired));
 
-  // The 3D hero loads three.js from a CDN; keep the page working if that fails.
+  // The 3D views need WebGL; keep the page working if they fail.
   import("./hero3d.js")
     .then((m) => m.mountHero(replays.hero))
     .catch((err) => console.error("[hero3d]", err));
+  import("./nets3d.js")
+    .then((m) => m.mountNets3d(document.getElementById("nets-3d")))
+    .catch((err) => console.error("[nets3d]", err));
 }
 
 start().catch((err) => console.error(err));

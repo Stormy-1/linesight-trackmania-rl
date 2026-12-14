@@ -222,6 +222,11 @@ This is the original Linesight IQN agent, trained from pixels on Hockolicious, e
 Across the five other maps, the agent finished 0 of 50 runs at 3.18M frames and 8 of 50 at 10.64M frames, all of them on A03.
 The hybrid stack finished all five of those maps (§2 and `eval_results/hybrid_live/*_official_v3b/`).
 
+The best Hockolicious time is 54.00 s, set during training (`eval_results/era1/hock_54_000/`: the run's keys and
+recorded Q-values); 54.06 s above is the best greedy evaluation run. Replaying those keys in the game reproduces 54.00 s,
+and the 10.64M-frame network, saved 3 minutes after the run, picks the pressed key on 94.3% of its 1080 steps
+(`scripts/capture_iqn_replay.py`, `capture.json`). The site's "Inside the networks" tab shows that replay.
+
 ## 6. Learned-model validation
 
 The details are in ARCHITECTURE.md §6–8. Every split is by map.
